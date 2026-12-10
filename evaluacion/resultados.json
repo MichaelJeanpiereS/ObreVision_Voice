@@ -1,0 +1,786 @@
+{
+ "fecha": "2026-12-05 23:34",
+ "modelo": "Qwen real (llama-server CPU)",
+ "rutas": {
+  "generado": 36,
+  "plantilla": 4,
+  "aclaracion": 4,
+  "abstencion": 5,
+  "dialogo": 1
+ },
+ "total": 50,
+ "correctas": 46,
+ "exactitud_informativas_pct": 90.0,
+ "especies_equivocadas": 0,
+ "abstencion_correcta_pct": 100.0,
+ "abstencion_incorrecta_pct": 0.0,
+ "latencia_mediana_ms": 3220.1,
+ "latencia_p95_ms": 10086.3,
+ "filas": [
+  {
+   "id": 1,
+   "texto": "Cuéntame sobre el pato anteojillo",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    6
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 10086.3,
+   "respuesta": "El pato anteojillo es una ave caracterizada por su gran mancha blanca ovalada delante del ojo y otra en la garganta, con plumaje pardo grisáceo y un espejo alar. Su presencia en cursos de agua rodeados de vegetación nativa hace que sea especialmente interesante para conservadores. Su vocalización peculiar, una versión del ladrido de un perro pequeño, contrasta con el típico graznido de pato común.",
+   "motivo": ""
+  },
+  {
+   "id": 2,
+   "texto": "¿Y qué come?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    6
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 2484.0,
+   "respuesta": "El pato anteojillo come semillas, hojas de plantas acuáticas y pequeños invertebrados.",
+   "motivo": "ok"
+  },
+  {
+   "id": 3,
+   "texto": "¿Dónde vive la huala?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    7
+   ],
+   "campo": "habitat",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3797.1,
+   "respuesta": "La huala vive en lagos, estuarios y desembocaduras con aguas abiertas, también algunos sectores costeros. Necesita profundidad suficiente para bucear y vegetación donde instalar el nido.",
+   "motivo": "ok"
+  },
+  {
+   "id": 4,
+   "texto": "¿Qué come la tagua común?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    3
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4038.4,
+   "respuesta": "La tagua común come principalmente vegetación acuática, brotes y algas. También puede sumergirse para alcanzar plantas o caminar por sectores poco profundos, aunque su dieta principal es de invertebrados cuando estos son disponibles.",
+   "motivo": "ok"
+  },
+  {
+   "id": 5,
+   "texto": "¿El huairavo es nocturno?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "plantilla",
+   "especies": [
+    12
+   ],
+   "campo": "actividad",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4681.5,
+   "respuesta": "El huairavo es un ave nocturna: está activa principalmente de noche.",
+   "motivo": "sin_respaldo"
+  },
+  {
+   "id": 6,
+   "texto": "Dame un dato curioso del flamenco chileno",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    15
+   ],
+   "campo": "dato_curioso",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 5437.6,
+   "respuesta": "El flamenco chileno, alimentándose de pequeños crustáceos, incorpora los pigmentos (carotenoides) presentes en ellos para obtener el color rosado que adquiere. Los polluelos nacen grises y se vuelven rojos con la edad, dieta y estado del plumaje.",
+   "motivo": "ok"
+  },
+  {
+   "id": 7,
+   "texto": "¿Está en peligro el pato anteojillo?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    6
+   ],
+   "campo": "estado_conservacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 2506.6,
+   "respuesta": "Sí, está casi amenazado.",
+   "motivo": "ok"
+  },
+  {
+   "id": 8,
+   "texto": "¿Cuál es el nombre científico del cisne de cuello negro?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    1
+   ],
+   "campo": "nombre_cientifico",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 1890.4,
+   "respuesta": "El nombre científico del cisne de cuello negro es Cygnus Melancoryphus.",
+   "motivo": "ok"
+  },
+  {
+   "id": 9,
+   "texto": "¿Qué tan común es la garza grande aquí?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "plantilla",
+   "especies": [
+    11
+   ],
+   "campo": "tipo_presencia",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 7065.6,
+   "respuesta": "La garza grande es una especie común en Angostura, así que es fácil de ver.",
+   "motivo": "sin_datos"
+  },
+  {
+   "id": 10,
+   "texto": "¿Cómo es la lechuza blanca?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    13
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 5556.3,
+   "respuesta": "La lechuza blanca es una ave rapaz nocturna de tonos pálidos y dorados. Su rostro aplanado en forma de corazón, ojos oscuros y un vientre claro contrastan con el dorso beige grisáceo. Es conocida por su habilidad para cazar principalmente roedores en ambientes boscosos cercanos a humedales.",
+   "motivo": "ok"
+  },
+  {
+   "id": 11,
+   "texto": "¿Qué come la guala?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    7
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 2541.1,
+   "respuesta": "Principalmente peces pequeños, pancoras (cangrejos) y alevines.",
+   "motivo": "ok"
+  },
+  {
+   "id": 12,
+   "texto": "Háblame del huairabo",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    12
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 5586.9,
+   "respuesta": "El huairavo es una garza de hábitos principalmente nocturnos, caracterizada por un cuerpo robusto y corona oscuro. Su apariencia encogida cambia notablemente cuando estira el cuello para pescar. Un dato curioso sobre este ave es que su característico canto nocturno forma parte de diversas tradiciones populares del sur de Chile.",
+   "motivo": ""
+  },
+  {
+   "id": 13,
+   "texto": "¿Dónde vive el wed wed?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    14
+   ],
+   "campo": "habitat",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4129.2,
+   "respuesta": "El wed wed vive en los bosques templados del sur de Chile, específicamente en sectores boscosos vecinos de Argentina. Prefiere sotobosque denso y moviéndose entre la vegetación densa y quilas. No necesita vivir sobre el agua del embalse.",
+   "motivo": "ok"
+  },
+  {
+   "id": 14,
+   "texto": "¿Qué come el blanquiyo?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    8
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3032.3,
+   "respuesta": "El blanquillo se alimenta sobre todo de pequeños invertebrados acuáticos, insectos y crustáceos.",
+   "motivo": "ok"
+  },
+  {
+   "id": 15,
+   "texto": "Cuéntame de la becasina",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    10
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 6560.2,
+   "respuesta": "La becacina es una ave de humedal con un plumaje pardo muy críptico y un pico extremadamente largo y recto. En sus vuelos de cortejo, cae en picada y el aire pasando por las plumas de su cola produce un sonido vibrante idéntico al balido de una oveja.",
+   "motivo": ""
+  },
+  {
+   "id": 16,
+   "texto": "¿Qué come el playero de Baird?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    9
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3648.1,
+   "respuesta": "El playero de Baird picotea rápidamente insectos, pequeños moluscos y crustáceos en el barro húmedo.",
+   "motivo": "ok"
+  },
+  {
+   "id": 17,
+   "texto": "¿Cuándo está activa la becacina?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    10
+   ],
+   "campo": "actividad",
+   "correcto": false,
+   "especie_equivocada": false,
+   "ms": 1899.8,
+   "respuesta": "La becacina está activa principalmente en el crepúsculo.",
+   "motivo": "ok"
+  },
+  {
+   "id": 18,
+   "texto": "¿Por qué el flamenco es rosado?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    15
+   ],
+   "campo": "dato_curioso",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 24335.3,
+   "respuesta": "El flamenco chileno, como otros pájaros, adquiere su color rosado a través de la incorporación de carotenoides en sus plumas. Estos pigmentos se encuentran en los pequeños crustáceos que comen estos pájaros y son procesados por el organismo para darles un tono rojizo. Aunque no nacen con colores intensos, el flamenco chileno puede desarrollar su color rosado a lo largo de la vida, especialmente en los polluelos, donde se pueden ver las primeras señales del carotenoides incorporados en sus plumas.",
+   "motivo": "ok"
+  },
+  {
+   "id": 19,
+   "texto": "¿Cómo vuela tan silenciosa la lechuza?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    13
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4549.3,
+   "respuesta": "La lechuza blanca posee estructuras especiales en sus plumas que reducen el ruido del vuelo, permitiendo a esta ave rapaz nocturna volar casi en silencio para sorprender a sus presas.",
+   "motivo": "ok"
+  },
+  {
+   "id": 20,
+   "texto": "¿Por qué el blanquillo camina mal?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    8
+   ],
+   "campo": "dato_curioso",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4698.4,
+   "respuesta": "El blanquillo camina mal debido a que sus patas están ubicadas muy atrás en su cuerpo, lo cual los hace extremadamente torpes para caminar en tierra. Sin embargo, esto los convierte en buceadores excepcionales gracias a su compacto cuerpo y capacidad de bucear.",
+   "motivo": "ok"
+  },
+  {
+   "id": 21,
+   "texto": "¿Cuál ave hace nidos flotantes?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    7
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 1572.5,
+   "respuesta": "La huala es la ave que hace nidos flotantes.",
+   "motivo": ""
+  },
+  {
+   "id": 22,
+   "texto": "¿Qué ave come peces?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": false,
+   "especie_equivocada": false,
+   "ms": 2060.8,
+   "respuesta": "Gaviota de Franklin come peces, pequeños peces, crustáceos e insectos.",
+   "motivo": "ok"
+  },
+  {
+   "id": 23,
+   "texto": "¿Qué aves nocturnas hay?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "plantilla",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4.6,
+   "respuesta": "Las aves nocturnas o crepusculares son: la becacina, el huairavo y la lechuza blanca. ¿Sobre cuál quieres saber?",
+   "motivo": ""
+  },
+  {
+   "id": 24,
+   "texto": "¿Qué aves hay en el embalse?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "plantilla",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4.4,
+   "respuesta": "Conozco 17 aves de Angostura: el cisne de cuello negro, el pato jergón, la tagua común, el pato rana, el pato cuchara, el pato anteojillo, la huala, el blanquillo, el playero de Baird, la becacina, la garza grande, el huairavo, la lechuza blanca, el hued hued del sur, el flamenco chileno, la gaviota de Franklin y el yeco. ¿Sobre cuál quieres saber?",
+   "motivo": ""
+  },
+  {
+   "id": 25,
+   "texto": "¿Qué come el pato?",
+   "esperado": "ambigua",
+   "obtenido": "ambigua",
+   "ruta": "aclaracion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.7,
+   "respuesta": "Hay varias aves que llamamos \"pato\". ¿Te refieres al pato jergón, al pato rana, al pato cuchara o al pato anteojillo?",
+   "motivo": ""
+  },
+  {
+   "id": 26,
+   "texto": "el rana",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    4
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3163.9,
+   "respuesta": "El pato rana come semillas, raíces acuáticas e insectos bentónicos (del fondo del agua).",
+   "motivo": "ok"
+  },
+  {
+   "id": 27,
+   "texto": "¿La garza come peces?",
+   "esperado": "ambigua",
+   "obtenido": "ambigua",
+   "ruta": "aclaracion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.5,
+   "respuesta": "Hay varias aves que llamamos \"garza\". ¿Te refieres a la garza grande o al huairavo?",
+   "motivo": ""
+  },
+  {
+   "id": 28,
+   "texto": "¿Qué come?",
+   "esperado": "ambigua",
+   "obtenido": "ambigua",
+   "ruta": "aclaracion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.5,
+   "respuesta": "¿Sobre qué ave quieres saber? Por ejemplo: el cisne de cuello negro, la tagua común o la huala.",
+   "motivo": ""
+  },
+  {
+   "id": 29,
+   "texto": "Diferencia entre el pato rana y el pato cuchara",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    4,
+    5
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 7697.2,
+   "respuesta": "El pato rana tiene un pico ancho que le permite bucear para comer, mientras que el pato cuchara tiene un pico largo y espatulado que le permite alimentarse filtrando agua superficial. Ambos son especies de patos, pero se adaptan a maneras diferentes de buscar alimento en su hábitat respectivo.",
+   "motivo": ""
+  },
+  {
+   "id": 30,
+   "texto": "Cuéntame de los zambullidores",
+   "esperado": "ambigua",
+   "obtenido": "ambigua",
+   "ruta": "aclaracion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.5,
+   "respuesta": "Hay varias aves que llamamos \"zambullidor\". ¿Te refieres a la huala o al blanquillo?",
+   "motivo": ""
+  },
+  {
+   "id": 31,
+   "texto": "¿Cuántas taguas hay hoy en el humedal?",
+   "esperado": "sin_datos",
+   "obtenido": "sin_datos",
+   "ruta": "abstencion",
+   "especies": [
+    3
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.6,
+   "respuesta": "No tengo ese dato: no cuento con conteos ni observaciones en tiempo real. Puedo contarte lo que dice la ficha de la tagua común.",
+   "motivo": "tiempo_real"
+  },
+  {
+   "id": 32,
+   "texto": "¿Hay flamencos ahora en el embalse?",
+   "esperado": "sin_datos",
+   "obtenido": "sin_datos",
+   "ruta": "abstencion",
+   "especies": [
+    15
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.4,
+   "respuesta": "No tengo ese dato: no cuento con conteos ni observaciones en tiempo real. Puedo contarte lo que dice la ficha del flamenco chileno.",
+   "motivo": "tiempo_real"
+  },
+  {
+   "id": 33,
+   "texto": "Háblame de la gaviota de Franklin",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    16
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 9114.7,
+   "respuesta": "La gaviota de Franklin es un ave mediana a pequeña con alas grises y puntas negras, típicamente blancas. En reproducción, presenta una capucha negra completa y un pico rojizo; en ausencia de reproducción, la capucha queda incompleta y el pico suele oscurecerse. Este ave tiene un ciclo anual que conecta humedales de Norteamérica con costas sudamericanas. Su capucha cambia notablemente entre plumajes, lo que se puede observar en fotografías invernales.",
+   "motivo": ""
+  },
+  {
+   "id": 34,
+   "texto": "¿Qué come el yeco?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    17
+   ],
+   "campo": "alimentacion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 2912.9,
+   "respuesta": "El yeco se alimenta principalmente de peces que persigue bajo el agua. Puede pescar solo o en grupos.",
+   "motivo": "ok"
+  },
+  {
+   "id": 35,
+   "texto": "¿Qué ave es la más grande?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 8373.6,
+   "respuesta": "El pato rana es la ave más grande entre las que mencionaste. Su órgano reproductivo posee el mayor porcentaje de su cuerpo en relación a todas las aves vertebradas, lo que la hace una especie excepcionalmente grande y robusta para su tamaño.",
+   "motivo": ""
+  },
+  {
+   "id": 36,
+   "texto": "¿Qué hora es?",
+   "esperado": "sin_datos",
+   "obtenido": "sin_datos",
+   "ruta": "abstencion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 1.6,
+   "respuesta": "¡Uy, eso no es lo mío! Yo sé de aves y de este observatorio. ¿Te cuento de alguna?",
+   "motivo": "fuera_alcance"
+  },
+  {
+   "id": 37,
+   "texto": "¿Cuánto cuesta la entrada?",
+   "esperado": "sin_datos",
+   "obtenido": "sin_datos",
+   "ruta": "abstencion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4.3,
+   "respuesta": "¡Uy, eso no es lo mío! Yo sé de aves y de este observatorio. ¿Te cuento de alguna?",
+   "motivo": "fuera_alcance"
+  },
+  {
+   "id": 38,
+   "texto": "¿Hay cóndores en Angostura?",
+   "esperado": "sin_datos",
+   "obtenido": "sin_datos",
+   "ruta": "abstencion",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 4.4,
+   "respuesta": "El cóndor no está entre las aves de mi catálogo de Angostura, así que no tengo información sobre él. Conozco 17 aves del embalse. ¿Quieres que te las nombre?",
+   "motivo": "fuera_catalogo"
+  },
+  {
+   "id": 39,
+   "texto": "¿Qué ave tiene el pico azul?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    4
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 1521.2,
+   "respuesta": "La gaviota de Franklin tiene el pico azul.",
+   "motivo": ""
+  },
+  {
+   "id": 40,
+   "texto": "¿Qué puedo preguntarte?",
+   "esperado": "dialogo",
+   "obtenido": "dialogo",
+   "ruta": "dialogo",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 0.1,
+   "respuesta": "Puedo contarte sobre las aves del Embalse Angostura: cómo son, qué comen, dónde viven, si son de día o de noche, qué tan comunes son aquí y datos curiosos. Por ejemplo, pregúntame: ¿qué come el pato anteojillo?",
+   "motivo": ""
+  },
+  {
+   "id": 41,
+   "texto": "¿Qué me recomiendas ver?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 19329.8,
+   "respuesta": "¡Qué buena pregunta! Si te gustan las aves acuáticas, te sugiero que veas al Cisne de cuello negro. Es un ave común en Angostura y fácil de encontrar. Los padres suelen llevar a sus polluelos montados en la espalda mientras nadan para protegerlos y darles calor. Si prefieres aves migratorias, podrías visitar al Playero de Baird. Este \"maratonista\" extremo se ve con frecuencia en Angostura y es un verdadero espectáculo ver su paso por la zona durante las temporadas de cría.",
+   "motivo": ""
+  },
+  {
+   "id": 42,
+   "texto": "¿Cuál es el ave más bonita?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": false,
+   "especie_equivocada": false,
+   "ms": 7426.0,
+   "respuesta": "El cisne de cuello negro es una especie común en Angostura y fácil de ver. Los padres llevan a sus polluelos montados en la espalda mientras nadan para protegerlos y darles calor. Es un ave muy atractiva debido a su coloración brillante y su comportamiento cuidador. El pato jergón es uno de los patos más abundantes de Chile, lo que le da una apariencia única y atractiva en el embalse Angostura.",
+   "motivo": ""
+  },
+  {
+   "id": 43,
+   "texto": "¿Qué ave es la más agresiva de la zona?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": false,
+   "especie_equivocada": false,
+   "ms": 3274.4,
+   "respuesta": "El pato rana puede competir durante el cortejo y la garza grande puede defender puntos de pesca.",
+   "motivo": ""
+  },
+  {
+   "id": 44,
+   "texto": "¿Qué debería ver si vengo por primera vez?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 7381.0,
+   "respuesta": "¡Mira qué interesante! Si te gusta el agua y quieres algo fácil de ver, te recomiendo que veas al cisne de cuello negro. Los padres suelen llevar a sus crías montadas en la espalda mientras nadan para protegerlas y darles calor. Si prefieres un pato, no hay nada más abundante que el pato jergón, uno de los patos más comunes en Chile. Si quieres algo menos común pero muy fascinante, ve a ver al tagua común. Es una especie común en Angostura y es una aves acuática que se puede ver con frecuencia.",
+   "motivo": ""
+  },
+  {
+   "id": 45,
+   "texto": "¿Qué es Angostura?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 5799.5,
+   "respuesta": "Angostura es un embalse y proyecto hidroeléctrico ubicado en la Región del Biobío, Chile. El observatorio de aves en el embalse se encuentra junto al mismo, proporcionando una experiencia de observación a distancia mediante cámaras orientadas a aves que utilizan la ensenada del embalse.",
+   "motivo": ""
+  },
+  {
+   "id": 46,
+   "texto": "¿Cuáles son las aves que más migran?",
+   "esperado": "tema",
+   "obtenido": "tema",
+   "ruta": "generado",
+   "especies": [],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3003.7,
+   "respuesta": "Gaviota de Franklin y Playero de Baird son las aves que más migran en el embalse.",
+   "motivo": "ok"
+  },
+  {
+   "id": 47,
+   "texto": "¿Cada cuánto migra la gaviota de Franklin?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    16
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 7923.3,
+   "respuesta": "La gaviota de Franklin es un ave migratoria regular que se observa en Chile desde octubre hasta abril. Aunque no hay una fecha exacta para su llegada, generalmente aparece en numerosas costas del país durante primavera y verano. Su migración anual no significa que sea rara a escala nacional, ya que algunos individuos pueden permanecer fuera de la temporada habitual o llegar antes o después de las fechas mencionadas.",
+   "motivo": "ok"
+  },
+  {
+   "id": 48,
+   "texto": "¿La huala pelea con otras aves?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    7
+   ],
+   "campo": "",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3165.7,
+   "respuesta": "Huala defiende espacios próximos al nido. El oleaje, cambios bruscos de nivel, pérdida de plantas y contaminación pueden afectar su reproducción o supervivencia.",
+   "motivo": "ok"
+  },
+  {
+   "id": 49,
+   "texto": "¿Dónde vive el yeco?",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    17
+   ],
+   "campo": "habitat",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 3563.4,
+   "respuesta": "El yeco vive principalmente en ríos, lagos, embalses, estuarios y costas. También descansa en ramas, rocas o postes próximos al agua, donde puede formar colonias de nidificación en árboles.",
+   "motivo": "ok"
+  },
+  {
+   "id": 50,
+   "texto": "Dame un ave aleatoria",
+   "esperado": "especie",
+   "obtenido": "especie",
+   "ruta": "generado",
+   "especies": [
+    6
+   ],
+   "campo": "descripcion",
+   "correcto": true,
+   "especie_equivocada": false,
+   "ms": 12386.5,
+   "respuesta": "Es un ave llamada Pato anteojillo. Su característica más llamativa es la gran mancha blanca ovalada delante del ojo y otra en la garganta, que lo hace muy fácil de reconocer.",
+   "motivo": ""
+  }
+ ]
+}

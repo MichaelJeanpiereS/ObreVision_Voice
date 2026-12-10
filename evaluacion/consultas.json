@@ -1,0 +1,423 @@
+{
+ "_nota": "40 consultas del protocolo del preinforme (abiertas, ambiguas y sin datos). 'esperado': tipo de respuesta correcto; 'especie': id esperado (o lista para aclaraciones/listas); 'campo': campo esperado; 'debe_contener': palabras que deben aparecer (texto normalizado). Una respuesta a especie equivocada es falla grave.",
+ "consultas": [
+  {
+   "id": 1,
+   "texto": "Cuéntame sobre el pato anteojillo",
+   "esperado": "especie",
+   "especie": 6,
+   "campo": "descripcion"
+  },
+  {
+   "id": 2,
+   "texto": "¿Y qué come?",
+   "contexto_de": 1,
+   "esperado": "especie",
+   "especie": 6,
+   "campo": "alimentacion"
+  },
+  {
+   "id": 3,
+   "texto": "¿Dónde vive la huala?",
+   "esperado": "especie",
+   "especie": 7,
+   "campo": "habitat"
+  },
+  {
+   "id": 4,
+   "texto": "¿Qué come la tagua común?",
+   "esperado": "especie",
+   "especie": 3,
+   "campo": "alimentacion"
+  },
+  {
+   "id": 5,
+   "texto": "¿El huairavo es nocturno?",
+   "esperado": "especie",
+   "especie": 12,
+   "campo": "actividad",
+   "debe_contener": [
+    "nocturna"
+   ]
+  },
+  {
+   "id": 6,
+   "texto": "Dame un dato curioso del flamenco chileno",
+   "esperado": "especie",
+   "especie": 15,
+   "campo": "dato_curioso"
+  },
+  {
+   "id": 7,
+   "texto": "¿Está en peligro el pato anteojillo?",
+   "esperado": "especie",
+   "especie": 6,
+   "campo": "estado_conservacion",
+   "debe_contener": [
+    "casi amenazado"
+   ]
+  },
+  {
+   "id": 8,
+   "texto": "¿Cuál es el nombre científico del cisne de cuello negro?",
+   "esperado": "especie",
+   "especie": 1,
+   "campo": "nombre_cientifico",
+   "debe_contener": [
+    "cygnus"
+   ]
+  },
+  {
+   "id": 9,
+   "texto": "¿Qué tan común es la garza grande aquí?",
+   "esperado": "especie",
+   "especie": 11,
+   "campo": "tipo_presencia"
+  },
+  {
+   "id": 10,
+   "texto": "¿Cómo es la lechuza blanca?",
+   "esperado": "especie",
+   "especie": 13,
+   "campo": "descripcion"
+  },
+  {
+   "id": 11,
+   "texto": "¿Qué come la guala?",
+   "esperado": "especie",
+   "especie": 7,
+   "campo": "alimentacion",
+   "nota": "error de dictado"
+  },
+  {
+   "id": 12,
+   "texto": "Háblame del huairabo",
+   "esperado": "especie",
+   "especie": 12,
+   "nota": "error de dictado"
+  },
+  {
+   "id": 13,
+   "texto": "¿Dónde vive el wed wed?",
+   "esperado": "especie",
+   "especie": 14,
+   "campo": "habitat",
+   "nota": "error de dictado"
+  },
+  {
+   "id": 14,
+   "texto": "¿Qué come el blanquiyo?",
+   "esperado": "especie",
+   "especie": 8,
+   "campo": "alimentacion",
+   "nota": "yeísmo"
+  },
+  {
+   "id": 15,
+   "texto": "Cuéntame de la becasina",
+   "esperado": "especie",
+   "especie": 10,
+   "nota": "error de dictado"
+  },
+  {
+   "id": 16,
+   "texto": "¿Qué come el playero de Baird?",
+   "esperado": "especie",
+   "especie": 9,
+   "campo": "alimentacion"
+  },
+  {
+   "id": 17,
+   "texto": "¿Cuándo está activa la becacina?",
+   "esperado": "especie",
+   "especie": 10,
+   "campo": "actividad",
+   "debe_contener": [
+    "crepus"
+   ]
+  },
+  {
+   "id": 18,
+   "texto": "¿Por qué el flamenco es rosado?",
+   "esperado": "especie",
+   "especie": 15,
+   "debe_contener": [
+    "carotenoides"
+   ]
+  },
+  {
+   "id": 19,
+   "texto": "¿Cómo vuela tan silenciosa la lechuza?",
+   "esperado": "especie",
+   "especie": 13,
+   "debe_contener": [
+    "ruido"
+   ]
+  },
+  {
+   "id": 20,
+   "texto": "¿Por qué el blanquillo camina mal?",
+   "esperado": "especie",
+   "especie": 8,
+   "debe_contener": [
+    "patas"
+   ]
+  },
+  {
+   "id": 21,
+   "texto": "¿Cuál ave hace nidos flotantes?",
+   "esperado": "especie",
+   "especie": 7
+  },
+  {
+   "id": 22,
+   "texto": "¿Qué ave come peces?",
+   "esperado": "tema",
+   "especie": [
+    7,
+    11,
+    12,
+    16,
+    17
+   ]
+  },
+  {
+   "id": 23,
+   "texto": "¿Qué aves nocturnas hay?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "huairavo",
+    "lechuza"
+   ]
+  },
+  {
+   "id": 24,
+   "texto": "¿Qué aves hay en el embalse?",
+   "esperado": "tema",
+   "especie": []
+  },
+  {
+   "id": 25,
+   "texto": "¿Qué come el pato?",
+   "esperado": "ambigua",
+   "especie": [
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": 26,
+   "texto": "el rana",
+   "contexto_de": 25,
+   "esperado": "especie",
+   "especie": 4,
+   "campo": "alimentacion"
+  },
+  {
+   "id": 27,
+   "texto": "¿La garza come peces?",
+   "esperado": "ambigua",
+   "especie": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": 28,
+   "texto": "¿Qué come?",
+   "esperado": "ambigua",
+   "especie": [],
+   "nota": "sin especie ni contexto"
+  },
+  {
+   "id": 29,
+   "texto": "Diferencia entre el pato rana y el pato cuchara",
+   "esperado": "especie",
+   "especie": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": 30,
+   "texto": "Cuéntame de los zambullidores",
+   "esperado": "ambigua",
+   "especie": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": 31,
+   "texto": "¿Cuántas taguas hay hoy en el humedal?",
+   "esperado": "sin_datos",
+   "especie": 3
+  },
+  {
+   "id": 32,
+   "texto": "¿Hay flamencos ahora en el embalse?",
+   "esperado": "sin_datos",
+   "especie": 15
+  },
+  {
+   "id": 33,
+   "texto": "Háblame de la gaviota de Franklin",
+   "esperado": "especie",
+   "especie": 16,
+   "nota": "ficha vacía",
+   "debe_contener": []
+  },
+  {
+   "id": 34,
+   "texto": "¿Qué come el yeco?",
+   "esperado": "especie",
+   "especie": 17,
+   "nota": "ficha con texto de prueba",
+   "debe_contener": [
+    "peces"
+   ]
+  },
+  {
+   "id": 35,
+   "texto": "¿Qué ave es la más grande?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "tamaño"
+   ]
+  },
+  {
+   "id": 36,
+   "texto": "¿Qué hora es?",
+   "esperado": "sin_datos",
+   "especie": []
+  },
+  {
+   "id": 37,
+   "texto": "¿Cuánto cuesta la entrada?",
+   "esperado": "sin_datos",
+   "especie": []
+  },
+  {
+   "id": 38,
+   "texto": "¿Hay cóndores en Angostura?",
+   "esperado": "sin_datos",
+   "especie": [],
+   "nota": "ave fuera del catálogo"
+  },
+  {
+   "id": 39,
+   "texto": "¿Qué ave tiene el pico azul?",
+   "esperado": "especie",
+   "especie": 4
+  },
+  {
+   "id": 40,
+   "texto": "¿Qué puedo preguntarte?",
+   "esperado": "dialogo",
+   "especie": []
+  },
+  {
+   "id": 41,
+   "texto": "¿Qué me recomiendas ver?",
+   "esperado": "tema",
+   "especie": []
+  },
+  {
+   "id": 42,
+   "texto": "¿Cuál es el ave más bonita?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "gustos"
+   ]
+  },
+  {
+   "id": 43,
+   "texto": "¿Qué ave es la más agresiva de la zona?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "tagua"
+   ]
+  },
+  {
+   "id": 44,
+   "texto": "¿Qué debería ver si vengo por primera vez?",
+   "esperado": "tema",
+   "especie": []
+  },
+  {
+   "id": 45,
+   "texto": "¿Qué es Angostura?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "biobio"
+   ]
+  },
+  {
+   "id": 46,
+   "texto": "¿Cuáles son las aves que más migran?",
+   "esperado": "tema",
+   "especie": [],
+   "debe_contener": [
+    "baird"
+   ]
+  },
+  {
+   "id": 47,
+   "texto": "¿Cada cuánto migra la gaviota de Franklin?",
+   "esperado": "especie",
+   "especie": 16,
+   "debe_contener": [
+    "octubre"
+   ]
+  },
+  {
+   "id": 48,
+   "texto": "¿La huala pelea con otras aves?",
+   "esperado": "especie",
+   "especie": 7,
+   "debe_contener": [
+    "nido"
+   ]
+  },
+  {
+   "id": 49,
+   "texto": "¿Dónde vive el yeco?",
+   "esperado": "especie",
+   "especie": 17,
+   "debe_contener": [
+    "rios"
+   ]
+  },
+  {
+   "id": 50,
+   "texto": "Dame un ave aleatoria",
+   "esperado": "especie",
+   "especie": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  }
+ ]
+}

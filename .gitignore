@@ -1,0 +1,26 @@
+# Entorno y caché
+.venv/
+modelos/
+__pycache__/
+*.pyc
+
+# Modelos y binarios pesados (se bajan con descargar_modelos.py / descargar_motor.py)
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.h5
+*.pkl
+*.exe
+*.dll
+*.zip
+
+# Audio grabado y datos de uso (privacidad)
+*.wav
+*.mp3
+*.ogg
+*.db
+*.sqlite
+*.log

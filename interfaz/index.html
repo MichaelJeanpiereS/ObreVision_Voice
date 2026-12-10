@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ObreVision Voice · Refugio de Quibar</title>
+<link rel="preload" as="image" href="/estatico/img/refugio.webp">
+<link rel="stylesheet" href="/estatico/app.css">
+</head>
+<body data-pantalla="inicio">
+
+<header class="barra">
+  <img class="logo" src="/estatico/img/logo_colbun.png" alt="Colbún">
+  <img class="logo logo-obv" id="logo-obv" src="/estatico/img/logo_obrevision.png" alt="ObreVision">
+  <span class="barra-titulo" id="barra-titulo">EL REFUGIO DE QUIBAR</span>
+  <button class="btn btn-amarillo btn-volver" id="btn-volver" type="button">Volver al observatorio</button>
+</header>
+
+<main class="escena" id="escena">
+  <div class="fondo" aria-hidden="true"></div>
+
+  <!-- Burbuja de bienvenida / mensajes cortos -->
+  <div class="burbuja" id="burbuja" role="status">
+    <strong id="burbuja-titulo">¡Bienvenido a mi refugio!</strong>
+    <span id="burbuja-texto">Soy Quibar, tu guía en Angostura.</span>
+  </div>
+
+  <!-- Quibar -->
+  <button class="quibar" id="quibar" type="button" data-anim="sentado" aria-label="Quibar, tu guía. Tócalo para saludar.">
+    <span class="q-cuerpo"><img id="quibar-img" src="/estatico/img/quibar_sentado.webp" alt="" draggable="false"></span>
+    <span class="q-z" aria-hidden="true"><i>z</i><i>Z</i><i>z</i></span>
+    <span class="q-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="q-flash" aria-hidden="true"></span>
+  </button>
+
+  <!-- Inicio -->
+  <div class="acciones-inicio" id="acciones-inicio">
+    <button class="btn btn-blanco" id="btn-abrir-chat" type="button">Abrir chat</button>
+    <button class="btn btn-amarillo btn-grande" id="btn-comenzar" type="button">Comenzar conversación</button>
+  </div>
+  <p class="pista-accesible" id="pista-accesible"><span>Mantén presionada la pantalla 5 segundos para el modo accesible por voz</span></p>
+
+  <!-- Chat -->
+  <section class="chat" id="chat" aria-label="Conversación" hidden>
+    <div class="chat-cabecera">
+      <h2>Conversación</h2>
+      <span class="estado-chip" id="estado-chip" hidden><i class="chip-punto"></i><b id="chip-txt">Listo</b></span>
+      <button class="btn btn-mini" id="btn-ocultar" type="button">Ocultar</button>
+    </div>
+    <div class="chat-mensajes" id="mensajes" aria-live="polite"></div>
+    <form class="chat-entrada" id="form-texto" autocomplete="off">
+      <button class="btn-mic" id="btn-mic" type="button" aria-label="Hablar" title="Hablar" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M18 11a6 6 0 0 1-12 0M12 17v4m-3 0h6"/></svg>
+      </button>
+      <label class="sr" for="entrada">Escribe tu pregunta</label>
+      <input id="entrada" maxlength="300" placeholder="Escribe tu pregunta...">
+      <button class="btn btn-teal" type="submit">Enviar</button>
+    </form>
+  </section>
+  <button class="btn btn-blanco btn-abrir-flotante" id="btn-abrir-flotante" type="button" hidden>Abrir chat</button>
+
+  <!-- Controles laterales -->
+  <nav class="laterales" id="laterales" aria-label="Controles" hidden>
+    <button class="btn btn-blanco" id="btn-recorrido" type="button">Mi recorrido</button>
+    <button class="btn btn-blanco" id="btn-repetir" type="button">Repetir audio</button>
+    <button class="btn btn-naranjo" id="btn-detener" type="button">Detener</button>
+  </nav>
+
+  <!-- Control flotante de voz (cuando el chat está oculto): micrófono + estado, abajo a la izquierda -->
+  <div class="pildora" id="pildora" hidden>
+    <button class="btn-mic" id="btn-hablar" type="button" aria-label="Hablar" title="Hablar" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M18 11a6 6 0 0 1-12 0M12 17v4m-3 0h6"/></svg>
+    </button>
+    <span class="pildora-punto" id="pildora-punto"></span>
+    <span class="pildora-texto"><strong id="pildora-titulo">Listo</strong><small id="pildora-sub"></small></span>
+  </div>
+
+  <!-- Modo accesible -->
+  <section class="accesible" id="accesible" hidden aria-live="assertive">
+    <h1 id="acc-titulo">Quibar te escucha</h1>
+    <div class="acc-tarjeta" id="acc-tarjeta" hidden>
+      <small id="acc-etiqueta">Última pregunta reconocida</small>
+      <p id="acc-texto"></p>
+    </div>
+    <div class="acc-pildora" id="acc-pildora">
+      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span><strong id="acc-estado">Modo accesible</strong><small id="acc-sub">Toca la pantalla para comenzar</small></span>
+    </div>
+    <p class="acc-pie">Mantén presionado 5 segundos para volver · toca para detener el audio</p>
+  </section>
+
+  <!-- Indicador de pulsación larga -->
+  <div class="anillo" id="anillo" hidden aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg></div>
+</main>
+
+<!-- Consentimiento -->
+<div class="velo" id="consentimiento" hidden>
+  <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="cons-titulo">
+    <div class="dialogo-cabeza">
+      <img src="/estatico/img/quibar_saludando.webp" alt="">
+      <div><h2 id="cons-titulo">Antes de conversar</h2><p>¿Autorizas el uso del micrófono?</p></div>
+    </div>
+    <p>Tu voz se procesa en este equipo solo durante los turnos de escucha. No guardamos grabaciones ni enviamos datos a Internet.</p>
+    <p class="tenue">La conversación se elimina al finalizar la sesión.</p>
+    <div class="dialogo-botones">
+      <button class="btn btn-teal" id="btn-aceptar" type="button">Aceptar y hablar</button>
+      <button class="btn btn-blanco" id="btn-texto" type="button">No, usar texto</button>
+    </div>
+    <p class="tenue centro">Puedes salir o detener el audio en cualquier momento.</p>
+  </div>
+</div>
+
+<!-- Recorrido -->
+<div class="velo" id="recorrido" hidden>
+  <div class="dialogo dialogo-ancho" role="dialog" aria-modal="true" aria-labelledby="rec-titulo">
+    <div class="dialogo-cabeza">
+      <img src="/estatico/img/quibar_sentado.webp" alt="">
+      <div><h2 id="rec-titulo">Tu recorrido con Quibar</h2><p>Historial temporal de esta conversación</p></div>
+      <button class="btn btn-mini btn-cerrar" id="btn-rec-cerrar" type="button">Cerrar</button>
+    </div>
+    <ol class="rec-lista" id="rec-lista"></ol>
+    <div class="dialogo-botones">
+      <button class="btn btn-teal" id="btn-rec-repetir" type="button">Repetir última respuesta</button>
+      <button class="btn btn-blanco" id="btn-rec-borrar" type="button">Borrar recorrido</button>
+      <button class="btn btn-crema" id="btn-rec-finalizar" type="button">Finalizar sesión</button>
+    </div>
+    <p class="tenue centro">No se guardan grabaciones. El historial se elimina al salir o por inactividad.</p>
+  </div>
+</div>
+
+<!-- Evaluación local (#evaluacion o Ctrl+E) -->
+<div class="velo velo-claro" id="evaluacion" hidden>
+  <div class="dialogo dialogo-ancho eval" role="dialog" aria-modal="true" aria-labelledby="eval-titulo">
+    <div class="dialogo-cabeza">
+      <div><h2 id="eval-titulo">Evaluación de ObreVision Voice</h2><p id="eval-sub">Vista de pruebas · metas del preinforme</p></div>
+      <button class="btn btn-mini btn-cerrar" id="btn-eval-cerrar" type="button">Cerrar</button>
+    </div>
+    <div class="eval-grilla" id="eval-grilla"></div>
+    <div class="eval-sistema" id="eval-sistema"></div>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="alert" hidden></div>
+<script src="/estatico/app.js"></script>
+</body>
+</html>

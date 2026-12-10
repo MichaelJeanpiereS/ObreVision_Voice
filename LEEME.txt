@@ -1,0 +1,60 @@
+OBREVISION VOICE · QUIBAR, GUÍA DEL OBSERVATORIO DE ANGOSTURA
+================================================================
+
+QUÉ HAY EN ESTA CARPETA (solo lo necesario para correr)
+  iniciar.py            abre Quibar
+  instalar_jetson.sh    instalador para la Jetson
+  INSTALAR_WINDOWS.bat  instalador para Windows
+  descargar_modelos.py  baja los 3 modelos (lo llaman los instaladores)
+  descargar_motor.py    baja el motor del modelo de lenguaje para Windows
+  interfaz/             la pantalla del refugio
+  datos/                fichas de las 17 aves y el conocimiento (datos/conocimiento)
+  modelos/              aquí quedan los modelos (vacía hasta instalar)
+  el resto              el código del asistente (no tocar)
+
+INSTALAR EN LA JETSON (una vez, con internet)
+  1. Copia esta carpeta a la Jetson (ej. ~/ObreVision_Voice).
+  2. En una terminal, dentro de la carpeta:
+        bash instalar_jetson.sh
+     Compila el modelo de lenguaje con CUDA: tarda 15-30 minutos, no cierres la terminal.
+     Más rápido para una primera prueba, sin GPU:   bash instalar_jetson.sh --cpu
+  3. Abre "ObreVision Voice (Quibar)" desde el menú, o:   ./iniciar_voice.sh
+
+SIN INTERNET EN LA JETSON
+  Copia la carpeta modelos/ que ya bajaste en Windows (unos 1,3 GB) dentro de esta carpeta
+  antes de instalar. El instalador la detecta y no vuelve a descargar.
+  (Igual necesita internet una vez para las librerías de Python.)
+
+INSTALAR EN WINDOWS
+  Doble clic en INSTALAR_WINDOWS.bat (con GPU NVIDIA: INSTALAR_WINDOWS.bat cuda).
+  Luego abre con INICIAR_VOICE.bat (o INICIAR_VOICE_NAVEGADOR.bat para ver la consola).
+  En Windows el modelo de lenguaje corre con el llama-server OFICIAL de llama.cpp (carpeta
+  motor_llm), que funciona en cualquier procesador. Para bajarlo o actualizarlo a mano:
+        .venv\Scripts\python.exe descargar_motor.py          (CPU)
+        .venv\Scripts\python.exe descargar_motor.py --cuda   (GPU NVIDIA, descarga mas grande)
+
+REVISAR QUE TODO ESTÉ BIEN
+  python iniciar.py --diagnostico      muestra modelos, librerías y fichas encontradas
+  Dentro de Quibar: Ctrl+E             estado del modelo de lenguaje, voz y datos
+  Bajo cada respuesta del chat aparece "redactado por el modelo" cuando la escribió Qwen.
+  Si algo falla sin consola: runtime/voice.log (y runtime/llama_server.log para el modelo)
+
+LA VOZ DE QUIBAR
+  Es la voz Piper (es_MX) con el tono subido para que suene más juvenil. Se ajusta creando
+  datos/config.json con, por ejemplo:   {"voz_tono": 1.14, "voz_velocidad": 1.04}
+  voz_tono 1.0 = voz original · 1.10 a 1.18 suena a personaje · sobre 1.25 suena a caricatura.
+
+AGREGAR O CORREGIR CONOCIMIENTO
+  datos/conocimiento/especies/<id>/*.md   información de un ave (id = el de la base de datos)
+  datos/conocimiento/general/*.md         temas: migración, curiosidades, Angostura...
+  Usa títulos ## por sección: Quibar solo le pasa al modelo los trozos que calzan con la
+  pregunta, nunca el archivo completo. Reinicia Quibar para que tome los cambios.
+
+BASE DE DATOS
+  Funciona sin MySQL (usa la copia local de las fichas). Si la carpeta está junto a
+  panel_interactivo, usa sus credenciales. Si no: datos/config.json con
+  {"mysql_usuario": "...", "mysql_clave": "..."}
+
+PRIVACIDAD
+  El audio se procesa en el equipo y se descarta. La conversación se borra al salir o tras
+  90 segundos sin uso. Nada sale a internet.

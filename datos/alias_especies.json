@@ -1,0 +1,196 @@
+{
+ "_nota": "Nombres alternativos por especie (id_especie de MySQL). 'genero' decide el artículo (el/la). 'alias' incluye nombres comunes reales y errores típicos de dictado. 'genericos' son palabras que nombran a varias especies: piden aclaración en vez de adivinar.",
+ "especies": {
+  "1": {
+   "genero": "m",
+   "alias": [
+    "cisne de cuello negro",
+    "cisne cuello negro",
+    "cisne",
+    "cisne negro"
+   ]
+  },
+  "2": {
+   "genero": "m",
+   "alias": [
+    "pato jergon",
+    "jergon",
+    "pato jergon grande",
+    "pato gergon",
+    "pato herjon"
+   ]
+  },
+  "3": {
+   "genero": "f",
+   "alias": [
+    "tagua comun",
+    "tagua",
+    "tagua de ligas rojas",
+    "tahua"
+   ]
+  },
+  "4": {
+   "genero": "m",
+   "alias": [
+    "pato rana",
+    "pato rana de pico ancho",
+    "pato andino",
+    "patorana"
+   ]
+  },
+  "5": {
+   "genero": "m",
+   "alias": [
+    "pato cuchara",
+    "cuchara",
+    "pato cuchareta",
+    "pato cucharo"
+   ]
+  },
+  "6": {
+   "genero": "m",
+   "alias": [
+    "pato anteojillo",
+    "anteojillo",
+    "pato de anteojos",
+    "pato antiojillo",
+    "antiojillo"
+   ]
+  },
+  "7": {
+   "genero": "f",
+   "alias": [
+    "huala",
+    "guala",
+    "wala",
+    "somormujo grande",
+    "zambullidor grande",
+    "maca grande"
+   ]
+  },
+  "8": {
+   "genero": "m",
+   "alias": [
+    "blanquillo",
+    "blanquiyo",
+    "zampullin plateado",
+    "zambullidor blanquillo"
+   ]
+  },
+  "9": {
+   "genero": "m",
+   "alias": [
+    "playero de baird",
+    "playero",
+    "playero baird",
+    "baird"
+   ]
+  },
+  "10": {
+   "genero": "f",
+   "alias": [
+    "becacina",
+    "becasina",
+    "becacina comun",
+    "agachadiza"
+   ]
+  },
+  "11": {
+   "genero": "f",
+   "alias": [
+    "garza grande",
+    "garza blanca grande",
+    "garza blanca"
+   ]
+  },
+  "12": {
+   "genero": "m",
+   "alias": [
+    "huairavo",
+    "guairavo",
+    "huairabo",
+    "wairavo"
+   ]
+  },
+  "13": {
+   "genero": "f",
+   "alias": [
+    "lechuza blanca",
+    "lechuza",
+    "lechuza de campanario",
+    "lechuza comun"
+   ]
+  },
+  "14": {
+   "genero": "m",
+   "alias": [
+    "hued hued del sur",
+    "hued hued",
+    "huet huet",
+    "wed wed",
+    "guet guet",
+    "hued"
+   ]
+  },
+  "15": {
+   "genero": "m",
+   "alias": [
+    "flamenco chileno",
+    "flamenco",
+    "flamingo"
+   ]
+  },
+  "16": {
+   "genero": "f",
+   "alias": [
+    "gaviota de franklin",
+    "gaviota franklin",
+    "gaviota",
+    "franklin"
+   ]
+  },
+  "17": {
+   "genero": "m",
+   "alias": [
+    "yeco",
+    "lleco",
+    "pato yeco",
+    "cormoran",
+    "cormoran yeco"
+   ]
+  }
+ },
+ "genericos": {
+  "pato": [
+   2,
+   4,
+   5,
+   6
+  ],
+  "patos": [
+   2,
+   4,
+   5,
+   6
+  ],
+  "zambullidor": [
+   7,
+   8
+  ],
+  "zambullidores": [
+   7,
+   8
+  ],
+  "garzas": [
+   11,
+   12
+  ],
+  "lechuzas": [
+   13
+  ],
+  "garza": [
+   11,
+   12
+  ]
+ }
+}
