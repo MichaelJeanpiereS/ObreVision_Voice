@@ -18,14 +18,40 @@ import urllib.request
 from pathlib import Path
 
 HF = 'https://huggingface.co'
+PIPER = f'{HF}/rhasspy/piper-voices/resolve/main'
+# Voces de Piper en español (locales, sin internet al usarlas). La de Quibar se elige en config.py ('piper_voz')
+# o en datos/config.json; probar_voces.py las descarga y genera una muestra de cada una para escucharlas.
+VOCES = {
+    'es_MX-ald-medium': ('es/es_MX/ald/medium', 'México · ald · calidad media (la original)'),
+    'es_MX-claude-high': ('es/es_MX/claude/high', 'México · claude · calidad alta'),
+    'es_AR-daniela-high': ('es/es_AR/daniela/high', 'Argentina · daniela · calidad alta'),
+    'es_ES-davefx-medium': ('es/es_ES/davefx/medium', 'España · davefx · calidad media'),
+}
+
+
+def archivos_voz(nombre: str) -> list[tuple[str, str, float, str]]:
+    """Los dos archivos de una voz (.onnx y .onnx.json) con el formato de MODELOS."""
+    ruta, desc = VOCES[nombre]
+    return [(f'{nombre}.onnx', f'{PIPER}/{ruta}/{nombre}.onnx', 50, f'Voz Piper {desc}'),
+            (f'{nombre}.onnx.json', f'{PIPER}/{ruta}/{nombre}.onnx.json', 0.001, 'Configuración de la voz')]
+
+
+def voz_elegida() -> str:
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from config import CFG
+        nombre = Path(CFG.get('piper_voz') or '').name.removesuffix('.onnx')
+    except Exception:  # noqa: BLE001
+        nombre = ''
+    return nombre if nombre in VOCES else 'es_MX-ald-medium'
+
+
 MODELOS = [
     # (archivo, url, tamaño mínimo en MB, descripción)
     ('ggml-base.bin', f'{HF}/ggerganov/whisper.cpp/resolve/main/ggml-base.bin', 140, 'Whisper Base multilingüe (reconocimiento de voz)'),
     ('qwen2.5-1.5b-instruct-q4_k_m.gguf', f'{HF}/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf', 900,
      'Qwen2.5 1.5B Instruct Q4_K_M (respuestas abiertas)'),
-    ('es_MX-ald-medium.onnx', f'{HF}/rhasspy/piper-voices/resolve/main/es/es_MX/ald/medium/es_MX-ald-medium.onnx', 55, 'Voz Piper es_MX ald (medium)'),
-    ('es_MX-ald-medium.onnx.json', f'{HF}/rhasspy/piper-voices/resolve/main/es/es_MX/ald/medium/es_MX-ald-medium.onnx.json', 0.001, 'Configuración de la voz'),
-]
+] + archivos_voz(voz_elegida())
 MAGIA = {'.gguf': b'GGUF', '.bin': b'lmgg'}
 
 

@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 
+VERSION = '1.0.0'     # versión de la aplicación (se anota en cada turno del registro)
+
 BASE = Path(__file__).resolve().parent
 DATOS = BASE / 'datos'
 MODELOS = Path(os.environ.get('OBV_MODELOS', BASE / 'modelos'))
@@ -30,7 +32,12 @@ _DEFECTO = {
     'llm_modelo': 'qwen2.5-1.5b-instruct-q4_k_m.gguf',
     'llm_capas_gpu': -1,          # -1 = todas las que quepan si llama.cpp tiene CUDA; 0 = solo CPU
     'llm_hilos': 0,               # 0 = automático
-    'llm_tiempo_max': 30,         # segundos máximos por respuesta del modelo; después se responde con las fichas
+    # Presupuesto de redacción por turno (incluye el reintento). Pasado ese tiempo se usa lo ya redactado hasta
+    # la última oración completa o, si no alcanza, la respuesta de las fichas. Con 5 s, el p95 por voz (silencio 1,1 s +
+    # Whisper ~0,6 s + respuesta + primera frase ~0,4 s) queda bajo la meta de 8 s.
+    'llm_tiempo_max': 5,
+    # Preguntas simples con dato exacto en la ficha (qué come, dónde vive, conservación, actividad...): plantilla, sin Qwen.
+    'plantilla_preguntas_simples': True,
     'piper_voz': 'es_MX-ald-medium.onnx',
     # Voz de Quibar sobre Piper: tono > 1 la hace más aguda y juvenil (1.0 = voz original).
     # 1.10-1.18 suena a personaje sin volverse caricatura. No agrega modelos ni peso.
@@ -50,6 +57,8 @@ _DEFECTO = {
     'pantalla_completa': True,
     # Evaluación: guarda el texto de las preguntas marcadas "No era lo que pregunté" (solo en pruebas)
     'registro_evaluacion': False,
+    # Registro anónimo de cada turno en runtime/turnos.jsonl (sin texto ni audio): persistencia y monitoreo
+    'registro_turnos': True,
 }
 
 

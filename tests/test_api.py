@@ -1,7 +1,8 @@
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import json, sys, threading, time, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import api, orquestador  # noqa: E402
+import api, orquestador, registro  # noqa: E402
 from audio import captura  # noqa: E402
 from stt import motor as stt  # noqa: E402
 from tts import motor as tts  # noqa: E402
@@ -63,6 +64,12 @@ class PruebaAPI(unittest.TestCase):
         self.assertEqual(self.c.get(frag['audio_url']).status_code, 404)        # se entrega una sola vez
         self.c.post('/api/asistente/fin_audio', json={'sesion': s['sesion']})
         self.assertEqual(self.orq.estado, 'reposo')
+        # El registro mide el turno por voz hasta el primer audio, con el silencio de cierre incluido
+        self.assertTrue(self.ev.esperar(lambda: any(f.get('via') == 'voz' for f in registro.leer())))
+        fila = [f for f in registro.leer() if f.get('via') == 'voz'][-1]
+        self.assertEqual(fila['ms_stt'], 300)
+        self.assertIsNotNone(fila['ms_tts'])
+        self.assertGreaterEqual(fila['ms_primer_audio'], 1100)
         # Seguimiento por contexto y recorrido
         self.frase = '¿Y qué come?'
         self.c.post('/api/asistente/turno', json={'sesion': s['sesion']})

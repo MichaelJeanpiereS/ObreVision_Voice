@@ -15,6 +15,7 @@ import time
 import uuid
 
 from config import CFG, RUNTIME
+import registro
 from respuestas import Cerebro, Contexto, Respuesta
 from audio import captura, token as tok
 from stt import motor as stt
@@ -85,6 +86,8 @@ class Orquestador:
         self._cancelado = threading.Event()
         self._hablando_hasta = 0.0
         self._fin_audio_t = 0.0
+        self._t_primer_audio: float | None = None   # cuándo quedó lista la primera frase hablada
+        self._ms_tts1: int | None = None
         tok.al_expropiar(self._expropiado)
         threading.Thread(target=self._vigilar_inactividad, name='inactividad', daemon=True).start()
 
@@ -179,6 +182,7 @@ class Orquestador:
             self._fase('escuchando')
             try:
                 cap = captura.escuchar(s.token, CFG['captura_max_s'], CFG['captura_silencio_s'], CFG['captura_sin_habla_s'])
+                t_fin_captura = time.monotonic()     # la captura cierra tras captura_silencio_s de silencio
             except captura.MicNoDisponible as exc:
                 log.warning('Micrófono no disponible: %s', exc)
                 emitir('error', codigo='mic_no_disponible'); self._fase('reposo'); return
@@ -206,7 +210,8 @@ class Orquestador:
                 self._no_entendi(s, 'eco'); return
             turno_id = uuid.uuid4().hex[:12]
             emitir('transcrito', texto=texto, ms=tr.get('ms'), motor=tr.get('motor'), turno_id=turno_id)
-            self._resolver_y_hablar(s, texto, origen='voz', ms_stt=tr.get('ms'), turno_id=turno_id)
+            self._resolver_y_hablar(s, texto, origen='voz', ms_stt=tr.get('ms'), turno_id=turno_id,
+                                    t_fin_captura=t_fin_captura)
         except tok.Ocupado as exc:
             log.warning('Audio ocupado por %s', exc.dueno_actual)
             emitir('error', codigo='audio_ocupado'); self._fase('reposo')
@@ -257,7 +262,8 @@ class Orquestador:
         emitir('resolucion', respuesta=Respuesta(P.REPETIR, 'dialogo', 'repetir', motivo=motivo).dict(), repetir=True)
         self._hablar(P.REPETIR)
 
-    def _resolver_y_hablar(self, s: Sesion, texto: str, origen: str, ms_stt=None, turno_id: str = '') -> dict:
+    def _resolver_y_hablar(self, s: Sesion, texto: str, origen: str, ms_stt=None, turno_id: str = '',
+                           t_fin_captura: float | None = None) -> dict:
         self._fase('interpretando')
         t0 = time.monotonic()
         r = self.cerebro.responder(texto, s.ctx, cancelado=self._cancelado.is_set,
@@ -279,11 +285,20 @@ class Orquestador:
         s.recorrido.append({'n': d['turno'], 'pregunta': texto, 'respuesta': r.texto, 'tipo': r.tipo, 'ruta': r.ruta,
                             'origen': r.origen, 'especies': d['nombres'], 'via': origen})
         emitir('resolucion', respuesta=d)
+        self._t_primer_audio, self._ms_tts1 = None, None
         if s.hablar or origen == 'voz':
             d['audio'] = self._hablar(r.texto)
         else:
             d['audio'] = []
             self._fase('reposo')
+        # Latencia como la define el preinforme: desde que el visitante deja de hablar hasta el primer audio de Quibar.
+        # = silencio de cierre de la captura + (Whisper + respuesta + síntesis de la primera frase).
+        ms_primer_audio = None
+        if origen == 'voz' and t_fin_captura is not None and self._t_primer_audio is not None:
+            ms_primer_audio = int(CFG['captura_silencio_s'] * 1000 + (self._t_primer_audio - t_fin_captura) * 1000)
+        registro.anotar_turno(origen, r.tipo, r.ruta, r.especies, r.campo,
+                              ms_total=d['ms_total'], ms_stt=ms_stt, motivo=r.motivo,
+                              ms_tts=self._ms_tts1, ms_primer_audio=ms_primer_audio)
         return d
 
     # ----------------------------------------------------------------- voz de salida
@@ -292,7 +307,11 @@ class Orquestador:
         for i, frase in enumerate(f for f in _ORACIONES.split(texto) if f.strip()):
             if self._cancelado.is_set():
                 break
+            t0 = time.monotonic()
             ident = tts.hablar(self.sesion.token if self.sesion else '', frase)
+            if i == 0 and ident:                     # la primera frase ya tiene audio: para medir la latencia
+                self._t_primer_audio = time.monotonic()
+                self._ms_tts1 = int((self._t_primer_audio - t0) * 1000)
             f = {'i': i, 'texto': frase, 'audio_url': f'/api/tts/{ident}' if ident else ''}
             frags.append(f)
             if emitir_evento:

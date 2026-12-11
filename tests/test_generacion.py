@@ -1,8 +1,22 @@
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generacion import llm  # noqa: E402
 from respuestas import Cerebro, Contexto  # noqa: E402
+
+
+def setUpModule():
+    # Estas pruebas revisan la redacción con Qwen; usan preguntas simples ("¿qué come…?") como ejemplo,
+    # así que desactivan el atajo por plantilla. PruebaPreguntasSimples lo prueba activado.
+    from config import CFG
+    CFG['plantilla_preguntas_simples'] = False
+
+
+def tearDownModule():
+    from config import CFG
+    CFG['plantilla_preguntas_simples'] = True
+
 
 
 class ModeloFalso:
@@ -68,6 +82,38 @@ class PruebaRutaGenerada(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class PruebaPreguntasSimples(unittest.TestCase):
+    """Con el atajo activado (por defecto): lo simple sale de la ficha al instante; lo abierto sigue con Qwen."""
+    @classmethod
+    def setUpClass(cls): cls.c = Cerebro()
+
+    def setUp(self):
+        from config import CFG
+        CFG['plantilla_preguntas_simples'] = True
+        self.modelo = ModeloFalso('La tagua come brotes tiernos de plantas acuáticas, semillas y pequeños invertebrados del barro.')
+        llm._modelo = self.modelo
+
+    def tearDown(self):
+        from config import CFG
+        CFG['plantilla_preguntas_simples'] = False
+        llm._modelo = None
+
+    def test_pregunta_simple_va_por_plantilla_sin_modelo(self):
+        r = self.c.responder('¿Qué come la tagua común?', Contexto())
+        self.assertEqual((r.ruta, r.motivo, r.especies, r.campo), ('plantilla', 'directa', [3], 'alimentacion'))
+        self.assertIsNone(self.modelo.ultima)                     # Qwen no se llamó
+        self.assertIn('Brotes tiernos', r.texto)
+
+    def test_es_nocturno_va_por_plantilla(self):
+        r = self.c.responder('¿El huairavo es nocturno?', Contexto())
+        self.assertEqual(r.ruta, 'plantilla'); self.assertIn('nocturna', r.texto)
+        self.assertIsNone(self.modelo.ultima)
+
+    def test_si_pide_detalle_redacta_el_modelo(self):
+        r = self.c.responder('Explícame en detalle qué come la tagua común', Contexto())
+        self.assertEqual(r.ruta, 'generado'); self.assertIsNotNone(self.modelo.ultima)
 
 
 class ModeloSecuencia:

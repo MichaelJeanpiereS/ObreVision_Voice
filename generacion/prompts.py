@@ -43,7 +43,8 @@ LARGO = {
     'normal': 'Responde en 2 o 3 oraciones.',
     'detallada': 'Responde en 3 a 5 oraciones.',
 }
-MAX_TOKENS = {'breve': 90, 'normal': 140, 'detallada': 220}
+MAX_TOKENS = {'breve': 60, 'normal': 90, 'detallada': 130}    # habladas: ~15 tokens/s en CPU, cortas para no pasar de 8 s
+MIN_REINTENTO_S = 2.5      # segundos mínimos que deben quedar del presupuesto para reintentar una respuesta rechazada
 
 TAREAS = {
     'especie': 'Responde la pregunta del visitante sobre {ave}{sobre}.',

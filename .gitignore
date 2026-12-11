@@ -24,3 +24,6 @@ __pycache__/
 *.db
 *.sqlite
 *.log
+
+# Registro de uso (se genera al usar Quibar)
+runtime/turnos*.jsonl

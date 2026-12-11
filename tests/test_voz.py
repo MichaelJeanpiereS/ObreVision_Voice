@@ -1,4 +1,5 @@
 """El tono de Quibar: sube la frecuencia sin cambiar la duración final ni agregar modelos."""
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import io, math, struct, sys, unittest, wave
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

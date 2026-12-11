@@ -1,11 +1,25 @@
 """Estabilidad del modelo de lenguaje con modelos SIMULADOS (no es Qwen real): tiempos máximos,
 caída de llama-server, error 0xc000001d, tope del prompt y carga en segundo plano."""
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import builtins, sys, threading, time, unittest
 from pathlib import Path
 from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generacion import llm, prompts as PR  # noqa: E402
 from respuestas import Cerebro, Contexto  # noqa: E402
+
+
+def setUpModule():
+    # Estas pruebas revisan la redacción con Qwen; usan preguntas simples ("¿qué come…?") como ejemplo,
+    # así que desactivan el atajo por plantilla. PruebaPreguntasSimples lo prueba activado.
+    from config import CFG
+    CFG['plantilla_preguntas_simples'] = False
+
+
+def tearDownModule():
+    from config import CFG
+    CFG['plantilla_preguntas_simples'] = True
+
 
 MSG = [{'role': 'system', 'content': 's'}, {'role': 'user', 'content': 'u'}]
 
@@ -39,6 +53,33 @@ class Estabilidad(unittest.TestCase):
             self.assertEqual(llm.chat(MSG), '')               # '' = usar el respaldo
             self.assertLess(time.monotonic() - t0, 2.0)
         self.assertFalse(llm._lock.locked())
+
+    def test_tiempo_agotado_usa_lo_redactado_hasta_la_ultima_oracion(self):
+        class Hablador:
+            def create_chat_completion(self, **kw):
+                for t in ['La huala bucea ', 'para comer peces pequeños. ', 'También ', 'come ']:
+                    yield {'choices': [{'delta': {'content': t}}]}
+                while True:
+                    time.sleep(0.2)
+                    yield {'choices': [{'delta': {'content': 'bla '}}]}
+        llm._modelo = Hablador()
+        t0 = time.monotonic()
+        self.assertEqual(llm.chat(MSG, limite_s=0.5), 'La huala bucea para comer peces pequeños.')
+        self.assertLess(time.monotonic() - t0, 2.0)
+
+    def test_presupuesto_del_turno_incluye_el_reintento(self):
+        llamadas = []
+        def lento(mensajes, tope, temperatura=0.4, cancelado=None, limite_s=None):
+            llamadas.append(limite_s); time.sleep(limite_s); return 'Hola, soy Quibar.'   # siempre rechazada
+        c = Cerebro()
+        with mock.patch.object(llm, 'disponible', return_value=True), mock.patch.object(llm, 'chat', lento), \
+             mock.patch.object(llm, 'tiempo_max', return_value=1.0):
+            t0 = time.monotonic()
+            r = c.responder('¿Qué come la tagua común?', Contexto())
+            dur = time.monotonic() - t0
+        self.assertEqual(len(llamadas), 1)                    # no queda tiempo para el reintento
+        self.assertLess(dur, 1.8)
+        self.assertNotEqual(r.ruta, 'generado')               # respondió con las fichas
 
     def test_servidor_caido_se_libera_y_se_reintenta(self):
         llm._modelo = Caido()

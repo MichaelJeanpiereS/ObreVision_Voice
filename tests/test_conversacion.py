@@ -4,6 +4,7 @@ Cubre las 20 entradas obligatorias y variaciones redactadas distinto, para que l
 validen frases preprogramadas. Revisa intención, memoria, ave correcta, tema, fichas y abstención.
 Las pruebas con un modelo SIMULADO están en test_generacion.py / test_regeneracion; Qwen real no se prueba aquí.
 """
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

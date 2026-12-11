@@ -18,6 +18,7 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
+from config import CFG
 from generacion import llm, plantillas as P, prompts as PR
 from generacion.validacion import evaluar, limpiar, validar  # noqa: F401  (validar: compatibilidad)
 from memoria import Memoria
@@ -29,6 +30,8 @@ from recuperacion.documentos import Conocimiento, PRESUPUESTO
 from recuperacion.fichas import Fichas
 
 log = logging.getLogger('obv.respuestas')
+# Campos de ficha que responden solos una pregunta simple: van por plantilla, sin esperar a Qwen.
+CAMPOS_DIRECTOS = {'alimentacion', 'habitat', 'estado_conservacion', 'actividad', 'nombre_cientifico', 'tipo_presencia'}
 Contexto = Memoria                    # nombre antiguo, lo usan el orquestador y la evaluación
 
 _LUGAR = re.compile(r'\b(angostura|embalse|observatorio|humedal(es)?|biobio|colbun|represa|refugio|este lugar|aqui|la zona|el rio)\b')
@@ -364,10 +367,17 @@ class Cerebro:
         except Exception:  # noqa: BLE001
             log.exception('aviso de fase')
         correccion, motivo = '', ''
-        tope = PR.MAX_TOKENS.get(largo, 140) + (60 if requeridas else 0)
+        tope = PR.MAX_TOKENS.get(largo, 140) + (40 if requeridas else 0)
+        # Un solo presupuesto de tiempo para el turno: el reintento usa lo que queda, y si queda poco no se intenta.
+        fin = time.monotonic() + llm.tiempo_max()
         for intento in range(2):
+            restante = fin - time.monotonic()
+            if intento and restante < PR.MIN_REINTENTO_S:
+                log.info('Sin tiempo para reintentar (%.1f s); se usa el respaldo', restante)
+                break
             salida = llm.chat(PR.mensajes(tarea, pregunta, fuentes, contexto, largo, correccion), tope,
-                              temperatura=PR.TEMPERATURA if intento == 0 else 0.2, cancelado=cancelado)
+                              temperatura=PR.TEMPERATURA if intento == 0 else 0.2, cancelado=cancelado,
+                              limite_s=max(restante, 0.5))
             if salida is None:
                 return None, 'cancelado'
             ok, motivo, texto = evaluar(salida, fuentes, permitidas, self.resolutor, self.fichas, pregunta=pregunta,
@@ -414,6 +424,15 @@ class Cerebro:
         pasajes = [p for _, _, p in encontrados]
         campo = T.TEMA_CAMPO.get(tema, '')
         fuentes = self._fuentes(pasajes)
+        # Pregunta simple con dato exacto en la ficha ("¿qué come…?", "¿es nocturno?"): plantilla, sin Qwen.
+        # Es el diseño del preinforme y responde en milisegundos; Qwen queda para lo abierto o lo que pide detalle.
+        if (CFG.get('plantilla_preguntas_simples', True) and campo in CAMPOS_DIRECTOS and it.detalle != 'detallada'
+                and e.get(campo)):
+            directa = P.respuesta_campo(e, campo, self.resolutor.articulo(id_), self.fichas.categoria(id_))
+            if directa:
+                siguiente = self._tema_nuevo(id_, mem)
+                return self._resp(directa, 'especie', 'plantilla', [id_], campo, origen=self._origen_ficha(id_), temas=[tema],
+                                  motivo='directa', oferta={'tipo': 'tema', 'especie': id_, 'tema': siguiente} if siguiente else None)
         if campo and e.get(campo) and f'ficha:{campo}' not in {p.origen for p in pasajes}:
             fuentes = f'- {P.NOMBRE_CAMPO.get(campo, campo)}: {e[campo]}\n' + fuentes
         texto, motivo = self._generar(PR.TAREAS['especie'].format(ave=nombre, sobre=f', sobre {T.HUMANO.get(tema, tema)}'),

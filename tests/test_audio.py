@@ -1,3 +1,4 @@
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import array, math, sys, time, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

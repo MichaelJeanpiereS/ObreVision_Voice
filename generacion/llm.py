@@ -145,14 +145,23 @@ def disponible() -> bool:
     return _modelo is not None
 
 
+def _hasta_ultima_oracion(texto: str, minimo: int = 40) -> str:
+    """Lo redactado hasta la última oración completa ('' si no alcanza 'minimo' caracteres)."""
+    corte = max(texto.rfind(c) for c in '.!?')
+    texto = texto[:corte + 1].strip() if corte >= 0 else ''
+    return texto if len(texto) >= minimo else ''
+
+
 def chat(mensajes: list[dict], max_tokens: int = 140, temperatura: float = PR.TEMPERATURA,
-         cancelado=lambda: False) -> str | None:
+         cancelado=lambda: False, limite_s: float | None = None) -> str | None:
     """Llama al modelo con mensajes ya armados (generacion/prompts.py).
-    None = no hay modelo o se canceló; '' = el modelo falló (se usa el respaldo)."""
+    None = no hay modelo o se canceló; '' = el modelo falló (se usa el respaldo).
+    limite_s = segundos para esta llamada (por defecto tiempo_max()). Si se acaba el tiempo, se devuelve lo
+    redactado hasta la última oración completa: la respuesta sale a tiempo sin perder lo que ya escribió Qwen."""
     if _modelo is None:
         return None
     trozos = []
-    limite = time.monotonic() + tiempo_max()
+    limite = time.monotonic() + (tiempo_max() if limite_s is None else limite_s)
     if not _lock.acquire(timeout=5):                 # otro turno sigue generando: no se encola
         log.warning('El modelo está ocupado; se usa el respaldo')
         return ''
@@ -165,8 +174,9 @@ def chat(mensajes: list[dict], max_tokens: int = 140, temperatura: float = PR.TE
                 return None
             trozos.append(parte['choices'][0].get('delta', {}).get('content') or '')
             if time.monotonic() > limite:
-                log.warning('El modelo superó %.0f s; se usa el respaldo', tiempo_max())
-                return ''
+                parcial = _hasta_ultima_oracion(''.join(trozos))
+                log.warning('El modelo superó su tiempo; %s', 'se usa lo redactado hasta ahí' if parcial else 'se usa el respaldo')
+                return parcial
     except Exception as exc:  # noqa: BLE001
         log.warning('El modelo falló al generar: %s', explicar_error(exc))
         if not getattr(_modelo, 'vivo', True):

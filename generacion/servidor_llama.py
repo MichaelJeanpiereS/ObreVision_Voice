@@ -122,7 +122,9 @@ class ServidorLlama:
         limite = time.monotonic() + espera_s
         while time.monotonic() < limite:
             if self.proc.poll() is not None:
-                raise RuntimeError(f'llama-server se cerró (código {self.proc.returncode}): {self._cola_log()}')
+                motivo = f'llama-server se cerró (código {self.proc.returncode}): {self._cola_log()}'
+                self.detener()                             # cierra el log: en Windows un archivo abierto no se puede borrar
+                raise RuntimeError(motivo)
             try:
                 with urllib.request.urlopen(self.url + '/health', timeout=2) as r:
                     if r.status == 200:

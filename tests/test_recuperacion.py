@@ -1,4 +1,5 @@
 """Que de un md largo salgan SOLO los trozos que calzan con la pregunta, no el documento entero."""
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

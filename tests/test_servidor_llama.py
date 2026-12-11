@@ -1,4 +1,5 @@
 """llama-server: arranque, espera de /health, lectura del streaming y cierre del proceso."""
+import _aislar  # noqa: F401  (runtime/ temporal: las pruebas no tocan el registro real)
 import os, stat, sys, tempfile, textwrap, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -68,7 +69,7 @@ class PruebaLLMConServidor(unittest.TestCase):
     def test_llm_usa_el_servidor_y_la_respuesta_llega_al_asistente(self):
         from generacion import llm
         tmp = tempfile.TemporaryDirectory(); d = Path(tmp.name)
-        exe = d / 'llama-server'; exe.write_text(FALSO); exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+        exe = d / ('llama-server.py' if os.name == 'nt' else 'llama-server'); exe.write_text(FALSO); exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
         (d / 'm.gguf').write_text('ok')
         servidor_llama.RUNTIME = d
         viejo = (llm._modelo, llm.ruta_modelo, servidor_llama.binario)
